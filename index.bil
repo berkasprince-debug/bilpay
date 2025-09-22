@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Tema Ungu</title>
+    <style>
+        :root {
+            --primary-color: #8B5FBF;
+            --primary-dark: #6A4A9C;
+            --primary-light: #B19CD9;
+            --accent-color: #E6E6FA;
+            --text-color: #333333;
+            --light-text: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+            color: var(--light-text);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .payment-content {
+            padding: 30px;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            background-color: var(--accent-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .payment-details h3 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .account-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-color);
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        .account-name {
+            font-size: 16px;
+            color: var(--text-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .instructions {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .copy-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .copy-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-color);
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .payment-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pembayaran Dana</h1>
+            <p>Silakan transfer ke nomor berikut</p>
+        </div>
+        
+        <div class="payment-content">
+            <div class="payment-method">
+                <div class="payment-icon">D</div>
+                <div class="payment-details">
+                    <h3>Dana</h3>
+                    <p>Transfer via aplikasi Dana</p>
+                </div>
+            </div>
+            
+            <div class="account-number" id="accountNumber">089509703449</div>
+            <div class="account-name">A/N: NUR** NAB*** NAS******</div>
+            
+            <button class="copy-btn" id="copyButton">Salin Nomor</button>
+            
+            <div class="instructions">
+                <h3>Instruksi Pembayaran:</h3>
+                <ol>
+                    <li>Buka aplikasi Dana di ponsel Anda</li>
+                    <li>Pilih menu "Kirim" atau "Transfer"</li>
+                    <li>Masukkan nomor <strong>089509703449</strong></li>
+                    <li>Masukkan jumlah yang ingin ditransfer</li>
+                    <li>Konfirmasi pembayaran</li>
+                    <li>Simpan bukti transfer sebagai referensi</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Terima kasih atas pembayaran Anda</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('copyButton').addEventListener('click', function() {
+            const accountNumber = document.getElementById('accountNumber').textContent;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(accountNumber).then(function() {
+                // Change button text temporarily
+                const originalText = this.textContent;
+                this.textContent = 'Tersalin!';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                }, 2000);
+            }.bind(this));
+        });
+    </script>
+</body>
+</html>
